@@ -229,7 +229,7 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
       }
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
 
       let response: Response;
       try {
