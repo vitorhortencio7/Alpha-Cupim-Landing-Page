@@ -127,19 +127,56 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Máscara de WhatsApp BR: (88) 99999-9999
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, '');
-    if (value.length > 11) value = value.slice(0, 11);
+// Higieniza e formata telefone brasileiro tratando DDI (+55), prefixos e autofill de teclado mobile
+const sanitizeAndFormatPhone = (inputValue: string): { formatted: string; digits: string } => {
+  let digits = inputValue.replace(/\D/g, '');
 
-    if (value.length > 6) {
-      value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
-    } else if (value.length > 2) {
-      value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
-    } else if (value.length > 0) {
-      value = `(${value}`;
+  // Trata prefixos internacionais vindos do teclado/autofill (+55, 055, 0055)
+  if (digits.startsWith('0055') && digits.length >= 14) {
+    digits = digits.slice(4);
+  } else if (digits.startsWith('055') && digits.length >= 13) {
+    digits = digits.slice(3);
+  } else if (digits.startsWith('55') && digits.length >= 12) {
+    // Ex: 5588998010107 (13 dígitos) -> 88998010107 (11 dígitos)
+    // Ex: 558835111234 (12 dígitos, fixo) -> 8835111234 (10 dígitos)
+    digits = digits.slice(2);
+  } else if (digits.startsWith('0') && digits.length >= 11) {
+    // Ex: 088998010107 (12 dígitos) -> 88998010107 (11 dígitos)
+    digits = digits.slice(1);
+  }
+
+  // Se tiver mais de 11 dígitos após remover DDI/prefixos, limita a 11 dígitos
+  if (digits.length > 11) {
+    digits = digits.slice(0, 11);
+  }
+
+  // Aplica máscara visual
+  let formatted = '';
+  if (digits.length > 6) {
+    formatted = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  } else if (digits.length > 2) {
+    formatted = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  } else if (digits.length > 0) {
+    formatted = `(${digits}`;
+  }
+
+  return { formatted, digits };
+};
+
+  // Máscara e sanitização de WhatsApp BR: (88) 99999-9999
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { formatted } = sanitizeAndFormatPhone(e.target.value);
+    setWhatsapp(formatted);
+    if (errors.whatsapp) {
+      setErrors((prev) => ({ ...prev, whatsapp: '' }));
     }
-    setWhatsapp(value);
+  };
+
+  const handlePhonePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const pastedText = e.clipboardData.getData('text');
+    const { formatted } = sanitizeAndFormatPhone(pastedText);
+    setWhatsapp(formatted);
     if (errors.whatsapp) {
       setErrors((prev) => ({ ...prev, whatsapp: '' }));
     }
@@ -169,9 +206,11 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
       newErrors.name = 'Por favor, informe seu nome para continuarmos.';
     }
 
-    const rawPhone = whatsapp.replace(/\D/g, '');
-    if (!rawPhone || rawPhone.length < 10) {
-      newErrors.whatsapp = 'Informe seu WhatsApp com DDD (Ex: 88 9...)';
+    const { digits } = sanitizeAndFormatPhone(whatsapp);
+    if (!digits || digits.length < 10) {
+      newErrors.whatsapp = 'Informe seu WhatsApp com DDD (Ex: (88) 99999-9999)';
+    } else if (digits.length === 11 && digits[2] !== '9') {
+      newErrors.whatsapp = 'Celulares com DDD devem começar com o dígito 9 (Ex: (88) 9...)';
     }
 
     setErrors(newErrors);
@@ -207,14 +246,16 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
       .map((id) => PEST_OPTIONS.find((p) => p.id === id)?.label || id)
       .join(', ');
 
+    const { digits: cleanWhatsapp, formatted: formattedWhatsapp } = sanitizeAndFormatPhone(whatsapp);
+
     const payload = {
       timestamp: new Date().toISOString(),
       origem: 'formulario_orcamento_rapido',
       local_disparo: sourceLocation,
       nome: name.trim(),
       cidade: city,
-      whatsapp: whatsapp.replace(/\D/g, ''),
-      whatsapp_formatado: whatsapp,
+      whatsapp: cleanWhatsapp,
+      whatsapp_formatado: formattedWhatsapp || whatsapp,
       pragas_selecionadas: pestLabels,
       pragas_ids: selectedPests,
       observacoes: additionalNotes.trim(),
@@ -459,6 +500,7 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
                   type="tel"
                   value={whatsapp}
                   onChange={handlePhoneChange}
+                  onPaste={handlePhonePaste}
                   placeholder="(88) 99999-9999"
                   className={`w-full h-12 bg-slate-950/80 border ${
                     errors.whatsapp ? 'border-rose-500' : 'border-slate-700 focus:border-blue-500'
