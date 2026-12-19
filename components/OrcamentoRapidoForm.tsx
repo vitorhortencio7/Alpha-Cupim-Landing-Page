@@ -48,6 +48,7 @@ export interface OrcamentoRapidoFormProps {
   onClose?: () => void;
   onSuccess?: () => void;
   defaultCity?: string;
+  defaultPests?: string[];
   sourceLocation?: string;
 }
 
@@ -112,6 +113,7 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
   onClose,
   onSuccess,
   defaultCity = 'Juazeiro do Norte',
+  defaultPests = [],
   sourceLocation = 'orcamento_rapido',
 }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -120,7 +122,7 @@ export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
   const [name, setName] = useState('');
   const [city, setCity] = useState(defaultCity);
   const [whatsapp, setWhatsapp] = useState('');
-  const [selectedPests, setSelectedPests] = useState<string[]>([]);
+  const [selectedPests, setSelectedPests] = useState<string[]>(defaultPests);
   const [additionalNotes, setAdditionalNotes] = useState('');
 
   // Estados

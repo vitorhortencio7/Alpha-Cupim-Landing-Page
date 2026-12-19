@@ -24,6 +24,17 @@ interface OrcamentoRapidoPageProps {
 export const OrcamentoRapidoPage: React.FC<OrcamentoRapidoPageProps> = ({ 
   onNavigateHome,
 }) => {
+  // Visitante do grupo de anúncios "Cupim" (utm_content=20) vê título e praga de cupim.
+  // O app usa createRoot (sem hidratação), então ler a URL aqui é seguro.
+  const isCupimVisitor = (() => {
+    if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    const term = (params.get('utm_term') || '').toLowerCase();
+    return params.get('utm_content') === '20' || term.includes('cupi');
+  })();
+
+  const { rating, count } = BUSINESS_CONFIG.googleReviews;
+
   const trustHighlights = [
     "Orçamento 100% gratuito e sem compromisso",
     "Atendimento rápido em Juazeiro do Norte, Crato e Barbalha",
@@ -63,13 +74,35 @@ export const OrcamentoRapidoPage: React.FC<OrcamentoRapidoPageProps> = ({
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight tracking-tight mb-2">
-              Seu orçamento personalizado em <span className="text-blue-400">menos de 1 minuto</span>
-            </h1>
+            {isCupimVisitor ? (
+              <>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight tracking-tight mb-2">
+                  Orçamento contra cupim em <span className="text-blue-400">menos de 1 minuto</span>
+                </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-              Elimine cupins, baratas, ratos ou escorpiões. Preencha o formulário e receba a proposta sem custos no seu WhatsApp.
-            </p>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  Cupim de solo ou de madeira seca. Avaliação no imóvel sem custo e garantia por escrito. Receba a proposta no seu WhatsApp.
+                </p>
+              </>
+            ) : (
+              <>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight tracking-tight mb-2">
+                  Seu orçamento personalizado em <span className="text-blue-400">menos de 1 minuto</span>
+                </h1>
+
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  Elimine cupins, baratas, ratos ou escorpiões. Preencha o formulário e receba a proposta sem custos no seu WhatsApp.
+                </p>
+              </>
+            )}
+
+            {/* Prova social curta acima do formulário (no celular, o card lateral fica abaixo do form) */}
+            <div className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-300">
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-current" />
+              <span>
+                <strong className="text-white">{rating}</strong> no Google · {count} avaliações
+              </span>
+            </div>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
@@ -77,7 +110,8 @@ export const OrcamentoRapidoPage: React.FC<OrcamentoRapidoPageProps> = ({
             {/* O FORMULÁRIO EM DESTAQUE */}
             <div className="lg:col-span-7 w-full">
               <OrcamentoRapidoForm 
-                isModal={false} 
+                isModal={false}
+                defaultPests={isCupimVisitor ? ['cupins'] : []}
                 sourceLocation="landing_page_orcamento_rapido"
               />
             </div>
@@ -93,7 +127,7 @@ export const OrcamentoRapidoPage: React.FC<OrcamentoRapidoPageProps> = ({
                       <Star key={s} className="w-3.5 h-3.5 text-amber-400 fill-current" />
                     ))}
                   </div>
-                  <div className="text-sm font-bold text-white">4.9 de avaliação no Google</div>
+                  <div className="text-sm font-bold text-white">{rating} no Google · {count} avaliações</div>
                   <div className="text-xs text-slate-400">Dedetizadora recomendada no Cariri</div>
                 </div>
                 <div className="text-right">
