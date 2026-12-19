@@ -103,6 +103,13 @@ export const BUSINESS_CONFIG = {
     teamPhoto: "https://i.ibb.co/kshG4frj/Imagem-do-Whats-App-de-2024-12-04-s-11-30-26-afd6ea56.png",
   },
 
+  // Avaliações reais do Perfil da Empresa no Google (conferido em 19/12/2026).
+  // Atualize os dois valores quando a nota ou o total mudar.
+  googleReviews: {
+    rating: "5,0",
+    count: 146,
+  },
+
   // Políticas e Diretrizes Comerciais (Sem alegações exageradas)
   policies: {
     freeInspection: "Visita técnica de avaliação e orçamento sem custos para Juazeiro do Norte, Crato e Barbalha.",
