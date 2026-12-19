@@ -98,15 +98,16 @@ const PEST_OPTIONS = [
   },
 ];
 
-// Cidades atendidas no Cariri
+// Cidades atendidas (atendimento presencial com garantia).
+// Fora destas 4 a equipe não atende. Ex.: Caririaçu, Brejo Santo.
 const CITIES = [
   'Juazeiro do Norte',
   'Crato',
   'Barbalha',
   'Missão Velha',
-  'Brejo Santo',
-  'Outra cidade da Região do Cariri',
+  'Outra cidade',
 ];
+const OUTSIDE_AREA = 'Outra cidade';
 
 export const OrcamentoRapidoForm: React.FC<OrcamentoRapidoFormProps> = ({
   isModal = false,
@@ -482,6 +483,11 @@ const sanitizeAndFormatPhone = (inputValue: string): { formatted: string; digits
                   ▼
                 </div>
               </div>
+              {city === OUTSIDE_AREA && (
+                <p className="mt-1.5 text-xs text-amber-300 leading-snug" role="note">
+                  Atendemos apenas Juazeiro do Norte, Crato, Barbalha e Missão Velha.
+                </p>
+              )}
             </div>
 
             {/* Campo: WhatsApp */}

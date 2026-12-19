@@ -135,7 +135,7 @@ export const ContatoPage: React.FC<PageProps> = ({ onNavigateHome }) => {
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Área de Atendimento Presencial</h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-                  Atendemos presencialmente em <strong className="text-slate-800">Juazeiro do Norte, Crato, Barbalha, Missão Velha, Brejo Santo</strong> e regiões adjacentes do Cariri cearense com avaliação técnica no local.
+                  Atendemos presencialmente em <strong className="text-slate-800">Juazeiro do Norte, Crato, Barbalha e Missão Velha</strong>, com avaliação técnica no local.
                 </p>
                 <div className="flex items-center gap-1.5 text-xs text-slate-500">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />

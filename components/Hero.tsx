@@ -91,7 +91,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
             {/* Disponibilidade de Atendimento Regional */}
             <div className="flex items-center gap-2 text-slate-400 text-xs sm:text-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-              <span>Atendimento em Juazeiro do Norte, Crato, Barbalha e cidades vizinhas</span>
+              <span>Atendimento em Juazeiro do Norte, Crato, Barbalha e Missão Velha</span>
             </div>
           </div>
 

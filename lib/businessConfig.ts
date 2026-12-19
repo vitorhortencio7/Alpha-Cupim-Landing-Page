@@ -75,7 +75,6 @@ export const BUSINESS_CONFIG = {
       "Crato",
       "Barbalha",
       "Missão Velha",
-      "Jardim",
     ],
   },
 
