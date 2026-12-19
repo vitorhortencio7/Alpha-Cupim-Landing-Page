@@ -69,7 +69,7 @@ const CTA: React.FC<CTAProps> = ({ onOpenQuote }) => {
 
         <div className="inline-flex items-center gap-1.5 text-slate-400 text-xs sm:text-sm">
           <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-          <span>Atendimento em Juazeiro do Norte, Crato, Barbalha e cidades vizinhas</span>
+          <span>Atendimento em Juazeiro do Norte, Crato, Barbalha e Missão Velha</span>
         </div>
 
       </div>
