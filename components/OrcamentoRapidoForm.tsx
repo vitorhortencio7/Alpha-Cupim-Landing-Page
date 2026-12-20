@@ -18,7 +18,7 @@
  *    - Botões e cards dimensionados para toque fácil com o polegar (thumb-friendly).
  * 
  * 4. INTEGRAÇÃO ROBUSTA COM MAKE & GOOGLE ADS:
- *    - POST JSON com timeout não-bloqueante para Make Webhook.
+ *    - POST JSON com timeout para /api/lead (que repassa ao Make).
  *    - Conversão do Google Ads e dataLayer push.
  *    - Tela de sucesso com resumo e botão direto de WhatsApp com mensagem estruturada.
  */
@@ -267,10 +267,7 @@ const sanitizeAndFormatPhone = (inputValue: string): { formatted: string; digits
     };
 
     try {
-      const webhookUrl = BUSINESS_CONFIG.integrations.makeWebhookUrl;
-      if (!webhookUrl || !webhookUrl.startsWith('http')) {
-        throw new Error('Webhook URL não configurada');
-      }
+      const webhookUrl = BUSINESS_CONFIG.integrations.leadEndpoint;
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000);
