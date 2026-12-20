@@ -126,10 +126,11 @@ export const BUSINESS_CONFIG = {
     googleSiteVerification: "sfB26IV422v9Gz9CvqqkEWtvB39UmJSOs3QReGJJ9uA",
   },
 
-  // Automações e Webhooks (Make / Integromat / CRM)
-  // Qualquer IA ou desenvolvedor pode alterar o webhook configurando a variável VITE_MAKE_WEBHOOK_URL no .env
+  // Automações (Make / CRM)
+  // O endereço do webhook do Make fica só na Vercel (MAKE_WEBHOOK_URL).
+  // O formulário envia para a rota interna /api/lead (ver api/lead.js).
   integrations: {
-    makeWebhookUrl: (typeof import.meta !== 'undefined' && (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_MAKE_WEBHOOK_URL) || "https://hook.us2.make.com/c3ja2oyex6my6456sqx9nicymkjwy2dq",
+    leadEndpoint: "/api/lead",
   },
 } as const;
 
