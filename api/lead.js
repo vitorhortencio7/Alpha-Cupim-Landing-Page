@@ -36,9 +36,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'invalid_lead' });
   }
 
-  const target = process.env.MAKE_WEBHOOK_URL;
+  const target = (process.env.MAKE_WEBHOOK_URL || '').trim().replace(/^["']|["']$/g, '');
   if (!target || !target.startsWith('https://')) {
-    console.error('[api/lead] MAKE_WEBHOOK_URL ausente');
+    console.error('[api/lead] MAKE_WEBHOOK_URL', target ? 'sem https:// no início' : 'ausente neste ambiente', process.env.VERCEL_ENV || '');
     return res.status(500).json({ ok: false, error: 'not_configured' });
   }
 
